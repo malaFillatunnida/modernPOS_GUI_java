@@ -16,6 +16,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  *
@@ -92,7 +93,7 @@ public class PosFrame extends JFrame {
         txtCash.setHorizontalAlignment(SwingConstants.RIGHT);
 
         rightPanel.add(new JLabel("Sub Total:")); rightPanel.add(lblSubTotal);
-        rightPanel.add(new JLabel("Pajak (PPN 11%):")); rightPanel.add(lblTax);
+        rightPanel.add(new JLabel("Pajak (PPN 12%):")); rightPanel.add(lblTax);
         rightPanel.add(new JLabel("TOTAL BAYAR:")); rightPanel.add(lblGrandTotal);
         rightPanel.add(new JLabel("Uang Tunai / Cash:")); rightPanel.add(txtCash);
         rightPanel.add(new JLabel("Kembalian:")); rightPanel.add(lblChange);
@@ -176,8 +177,17 @@ public class PosFrame extends JFrame {
     
     private void processCheckout() {
         try {
-            double cash = Double.parseDouble(txtCash.getText().replace(".", "")); 
-            int userId = UserSession.getUserId(); 
+            
+            double cash = Double.parseDouble(txtCash.getText().replace(".", ""));
+
+            // Simpan data struk sebelum checkout
+            double subTotal = posService.calculateSubTotal();
+            double tax = posService.calculateTax(subTotal);
+            double grandTotal = subTotal + tax;
+
+            List<CartItem> receiptCart = new ArrayList<>(posService.getCart());
+
+            int userId = UserSession.getUserId();
 
             String result = posService.checkout(userId, cash);
 
@@ -188,13 +198,8 @@ public class PosFrame extends JFrame {
                 lblChange.setText(String.format("Rp %,.0f", change));
                 JOptionPane.showMessageDialog(this, "Transaksi Berhasil!\nKembalian: Rp " + String.format("%,.0f", change), "Sukses", JOptionPane.INFORMATION_MESSAGE);
                 
-                // --- KODE BARU (PHASE 8) MEMUNCULKAN STRUK ---
-                double subTotal = posService.calculateSubTotal();
-                double tax = posService.calculateTax(subTotal);
-                double grandTotal = subTotal + tax;
-                
                 // Panggil Dialog Struk (Akan menahan eksekusi kode di bawahnya sampai dialog ditutup)
-                new ReceiptDialog(this, posService.getCart(), subTotal, tax, grandTotal, cash, change).setVisible(true);
+                new ReceiptDialog(this, receiptCart, subTotal, tax, grandTotal, cash, change).setVisible(true);
                 // ----------------------------------------------
 
                 // clearAll baru akan berjalan SETELAH dialog struk ditutup kasir

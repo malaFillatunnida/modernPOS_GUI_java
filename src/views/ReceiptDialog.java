@@ -53,7 +53,7 @@ public class ReceiptDialog extends JDialog {
         
         sb.append("--------------------------------\n");
         sb.append(String.format("Sub Total   : Rp %,12.0f\n", sub));
-        sb.append(String.format("PPN (11%%)   : Rp %,12.0f\n", tax));
+        sb.append(String.format("PPN (12%%)   : Rp %,12.0f\n", tax));
         sb.append(String.format("TOTAL BAYAR : Rp %,12.0f\n", total));
         sb.append(String.format("CASH/TUNAI  : Rp %,12.0f\n", cash));
         sb.append(String.format("KEMBALIAN   : Rp %,12.0f\n", change));

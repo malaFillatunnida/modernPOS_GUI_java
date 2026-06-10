@@ -64,7 +64,7 @@ public class TransactionService {
     }
 
     public double calculateTax(double subTotal) {
-        return subTotal * 0.11; // Contoh Pajak PPN 11% (Di enterprise nyata, ini diambil dari tabel Settings)
+        return subTotal * 0.12; // Contoh Pajak PPN 12% (Di enterprise nyata, ini diambil dari tabel Settings)
     }
 
     // Proses Checkout
